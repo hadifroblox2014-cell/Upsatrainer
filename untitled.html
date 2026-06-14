@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LATIH TUBI UPSA</title>
+    <!-- Google Fonts untuk font yang comel & menarik -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-bg: linear-gradient(135deg, #ffdee9 0%, #b5fffc 100%);
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --text-color: #4a4a4a;
+            --accent-color: #ff7675;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--primary-bg);
+            background-attachment: fixed;
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Cantikkan Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 118, 117, 0.5);
+            border-radius: 10px;
+        }
+
+        /* Tajuk Utama */
+        h1.main-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            color: #6c5ce7;
+            text-shadow: 3px 3px 0px #fff, 5px 5px 0px #ffeaa7;
+            margin: 20px 0;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Efek Glass iOS 26 Container */
+        .glass-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(200%);
+            -webkit-backdrop-filter: blur(25px) saturate(200%);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: var(--glass-shadow);
+            padding: 30px;
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 30px;
+        }
+
+        /* Grid Subjek */
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .subject-btn {
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px solid transparent;
+            padding: 15px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #57606f;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .subject-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .subject-btn.active {
+            background: #ffeaa7;
+            border-color: #ffb8b8;
+            color: #2d3436;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 184, 184, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 184, 184, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 184, 184, 0); }
+        }
+
+        /* Bahagian Ruang Nota */
+        .note-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .note-section h2 {
+            margin-bottom: 15px;
+            color: #ff7675;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #ffeaa7;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            resize: none;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #ff7675;
+            box-shadow: 0 0 10px rgba(255,118,117,0.2);
+        }
+
+        .btn {
+            background: #55efc4;
+            color: #2d3436;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(85, 239, 196, 0.4);
+        }
+
+        .btn:hover {
+            background: #00b894;
+            transform: translateY(-2px);
+        }
+
+        /* Petunjuk Skrol ke Bawah */
+        .scroll-indicator {
+            text-align: center;
+            margin: 20px 0;
+            font-weight: 700;
+            color: #6c5ce7;
+            animation: bounce 1.5s infinite;
+            display: none;
+        }
+
+        /* Bahagian Kuiz (Gaya Quizizz) */
+        .quiz-section {
+            display: none;
+            background: rgba(108, 92, 231, 0.1);
+            border: 2px dashed #6c5ce7;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .quiz-section h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #6c5ce7;
+            margin-bottom: 20px;
+        }
+
+        .quizizz-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #2d3436;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: #f1f2f6;
+            border: 3px solid #ced6e0;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            background: #dfe4ea;
+            transform: scale(1.02);
+        }
+
+        /* Warna Quizizz Real-time Feedback */
+        .correct {
+            background: #2ed573 !important;
+            color: white !important;
+            border-color: #26af5f !important;
+        }
+
+        .wrong {
+            background: #ff4757 !important;
+            color: white !important;
+            border-color: #ff2237 !important;
+        }
+
+        .score-board {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6c5ce7;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="main-title">✨ LATIH TUBI UPSA ✨</h1>
+
+    <!-- Bekas Utama dengan Kesan Glassmorphism -->
+    <div class="glass-container">
+        
+        <!-- Pilihan Subjek -->
+        <div class="subject-grid">
+            <button class="subject-btn" onclick="selectSubject('Bahasa Melayu')">🇲🇾 BM</button>
+            <button class="subject-btn" onclick="selectSubject('Pendidikan Islam')">🌙 PI</button>
+            <button class="subject-btn" onclick="selectSubject('Bahasa Inggris')">🇬🇧 BI</button>
+            <button class="subject-btn" onclick="selectSubject('Bahasa Arab')">🇸🇦 BA</button>
+            <button class="subject-btn" onclick="selectSubject('Matematik')">🧮 MT</button>
+            <button class="subject-btn" onclick="selectSubject('Sejarah')">📜 SEJ</button>
+            <button class="subject-btn" onclick="selectSubject('Sains')">🧪 SN</button>
+        </div>
+
+        <!-- Ruang Menulis Nota -->
+        <div id="noteSection" class="note-section">
+            <h2 id="subjectTitle">Subjek</h2>
+            <p style="margin-bottom: 10px; font-size: 0.9rem; color: #7f8c8d;">💡 Tips: Tulis nota anda di sini (cth: "Cara buat karangan mestilah ada pendahuluan, isi dan penutup"). Kuiz akan dibina berdasarkan ayat anda!</p>
+            <textarea id="noteArea" placeholder="Tulis atau tampal nota anda di sini..."></textarea>
+            <button class="btn" onclick="saveNote()">💾 Simpan Nota & Sedia Kuiz</button>
+        </div>
+
+    </div>
+
+    <!-- Petunjuk Skrol -->
+    <div id="scrollIndicator" class="scroll-indicator">
+        👇 Nota disimpan! Skrol ke bawah untuk jawab Kuiz Quizizz! 👇
+    </div>
+
+    <!-- Bahagian Kuiz AI Ala Quizizz -->
+    <div class="glass-container quiz-section" id="quizSection">
+        <h2>🚀 QUIZIZZ TIME!</h2>
+        <div class="quizizz-card">
+            <div id="questionBox" class="question-text">Soalan akan keluar di sini...</div>
+            <div id="optionsBox" class="options-grid">
+                <!-- Butang jawapan akan keluar di sini -->
+            </div>
+        </div>
+        <div id="scoreBox" class="score-board"></div>
+        <button class="btn" style="background: #ff7675; color: white;" onclick="generateQuiz()">🔄 Tukar Soalan Baru</button>
+    </div>
+
+    <script>
+        let currentSubject = "";
+
+        // Fungsi memilih subjek
+        function selectSubject(subject) {
+            currentSubject = subject;
+            
+            // Tukar status butang aktif
+            document.querySelectorAll('.subject-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.includes(subject) || (subject === "Bahasa Melayu" && btn.innerText.includes("BM")) || (subject === "Pendidikan Islam" && btn.innerText.includes("PI")) || (subject === "Bahasa Inggris" && btn.innerText.includes("BI")) || (subject === "Bahasa Arab" && btn.innerText.includes("BA")) || (subject === "Matematik" && btn.innerText.includes("MT")) || (subject === "Sejarah" && btn.innerText.includes("SEJ")) || (subject === "Sains" && btn.innerText.includes("SN"))) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Papar bahagian nota & masukkan nota lama jika ada
+            document.getElementById('noteSection').style.display = 'block';
+            document.getElementById('subjectTitle').innerText = `📝 Nota: ${subject}`;
+            
+            let savedNote = localStorage.getItem("upsa_note_" + currentSubject);
+            if (savedNote) {
+                document.getElementById('noteArea').value = savedNote;
+                document.getElementById('scrollIndicator').style.display = 'block';
+                document.getElementById('quizSection').style.display = 'block';
+                generateQuiz();
+            } else {
+                document.getElementById('noteArea').value = "";
+                document.getElementById('scrollIndicator').style.display = 'none';
+                document.getElementById('quizSection').style.display = 'none';
+            }
+        }
+
+        // Fungsi simpan nota kekal dalam sistem (LocalStorage)
+        function saveNote() {
+            let noteContent = document.getElementById('noteArea').value.trim();
+            if (noteContent === "") {
+                alert("Sila tulis sesuatu dalam nota dahulu ya! Kasi comel-comel sikit. 🥰");
+                return;
+            }
+
+            localStorage.setItem("upsa_note_" + currentSubject, noteContent);
+            
+            // Papar bahagian kuiz
+            document.getElementById('scrollIndicator').style.display = 'block';
+            document.getElementById('quizSection').style.display = 'block';
+            
+            generateQuiz();
+            
+            // Skrol ke bawah secara automatik
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Sistem Penjana Kuiz Pintar berasaskan Nota Yang Ditulis
+        function generateQuiz() {
+            let note = localStorage.getItem("upsa_note_" + currentSubject);
+            if (!note) return;
+
+            // Pecahkan nota mengikut ayat atau perkataan
+            let words = note.split(/[ ,.!?]+/ filter(Boolean);
+            
+            if (words.length < 3) {
+                document.getElementById('questionBox').innerText = "Nota anda terlalu pendek untuk dijadikan kuiz. Tulis panjang sedikit ya!";
+                document.getElementById('optionsBox').innerHTML = "";
+                return;
+            }
+
+            // Pilih satu perkataan rawak yang agak panjang untuk dijadikan tempat kosong (soalan)
+            let longWords = words.filter(w => w.length > 3);
+            if(longWords.length === 0) longWords = words;
+            
+            let missingWord = longWords[Math.floor(Math.random() * longWords.length)];
+            
+            // Buat ayat soalan dengan tempat kosong
+            let questionSentence = note.replace(new RegExp('\\b' + missingWord + '\\b', 'i'), "___________");
+            
+            // Jika penggantian gagal, buat soalan ringkas
+            if(questionSentence === note) {
+                questionSentence = `Apakah maksud atau perkataan yang hilang dalam nota ${currentSubject} anda?`;
+            }
+
+            document.getElementById('questionBox').innerText = `"${questionSentence}"\n\nApakah perkataan yang sesuai di tempat kosong?`;
+
+            // Rekreasi jawapan salah (Pengganggu)
+            let wrongAnswers = ["Tiada dalam nota", "Jawapan salah", "Bukan ini", "Cuba lagi", "Mungkin salah", "Semak semula"];
+            // Campurkan perkataan lain dari nota jika ada
+            let extraWords = longWords.filter(w => w.toLowerCase() !== missingWord.toLowerCase());
+            if(extraWords.length > 0) {
+                wrongAnswers = [...extraWords, ...wrongAnswers];
+            }
+
+            // Ambil 3 jawapan salah secara rawak
+            wrongAnswers = [...new Set(wrongAnswers)].filter(w => w !== missingWord).slice(0, 3);
+            
+            // Gabungkan jawapan betul dan salah
+            let choices = [missingWord, ...wrongAnswers];
+            // Susun rawak (Shuffle) pilihan jawapan
+            choices.sort(() => Math.random() - 0.5);
+
+            // Paparkan butang pilihan ala Quizizz
+            let optionsHtml = "";
+            choices.forEach((choice) => {
+                optionsHtml += `<button class="option-btn" onclick="checkAnswer(this, '${choice}', '${missingWord}')">${choice}</button>`;
+            });
+            
+            document.getElementById('optionsBox').innerHTML = optionsHtml;
+            document.getElementById('scoreBox').innerText = "";
+        }
+
+        // Semak Jawapan Real-time dengan Efek Warna Quizizz
+        function checkAnswer(button, selected, correct) {
+            let buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.disabled = true); // Kunci butang selepas tekan
+
+            if (selected.toLowerCase() === correct.toLowerCase()) {
+                button.classList.add('correct');
+                document.getElementById('scoreBox').innerHTML = "🎉 BETUL! Anda Hebat! 🌟";
+            } else {
+                button.classList.add('wrong');
+                // Tunjukkan mana satu jawapan yang betul
+                buttons.forEach(btn => {
+                    if (btn.innerText.toLowerCase() === correct.toLowerCase()) {
+                        btn.classList.add('correct');
+                    }
+                });
+                document.getElementById('scoreBox').innerHTML = "😢 Alamak, salah! Cuba lagi subjek ini.";
+            }
+        }
+    </script>
+</body>
+</html>
